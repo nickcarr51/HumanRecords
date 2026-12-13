@@ -63,8 +63,8 @@ every page render — a throw would take down the shell for all users.
 ## Navbar Admin link
 
 `src/app/(app)/layout.tsx` calls `getCurrentRole()` and passes
-`isLabelMember={role === "label_member"}` to `AppShell`, which renders `Admin` (→ `/admin`)
-before Sign out only when true. This is convenience, not security. Known quirk: after a
+`isLabelMember={role === "label_member"}` to `AppShell`, which passes it to `AccountMenu`
+(desktop) and `NavDrawer` (mobile); each renders `Admin` (→ `/admin`) only when true. This is convenience, not security. Known quirk: after a
 role change the link can be stale until a full reload (the layout persists across
 client navigation).
 

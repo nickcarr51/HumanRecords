@@ -32,7 +32,7 @@ files already uploaded stay in R2 (orphans; accepted for now).
 |---|---|
 | Releases table, positions, unique artist names, backfill, `current_user_role()` | `supabase/migrations/20260929120000_create_releases.sql` |
 | `publishRelease` service (the one write path; internal `resolveArtists`) | `src/lib/services/releases.ts` ([[db-access]]) |
-| `resolve_artist_refs()` + `publish_release()` (unused by the app since slice 4; dropped in the final cleanup) | `supabase/migrations/20260929120100_publish_release.sql` |
+| `resolve_artist_refs()` + `publish_release()` (still in the DB, unused by the app since slice 4; the final-cleanup branch will drop them with their tests) | `supabase/migrations/20260929120100_publish_release.sql` |
 | Local seed: positions, 2 releases, three `@example.com` test accounts | `supabase/seed.sql` |
 | Generated DB types (releases, position columns, RPCs) | `src/lib/supabase/database.types.ts` |
 | Position ordering, name flattening, "Various Artists" | `src/lib/supabase/artist-names.ts` |
@@ -41,7 +41,7 @@ files already uploaded stay in R2 (orphans; accepted for now).
 | LIKE-escaping shared with artist search | `src/lib/supabase/artists.ts` (`escapeLike`) |
 | Role helper + page-level gate | `src/lib/auth/role.ts` (`getCurrentRole`, `requireLabelMember`) |
 | Signed-out → `/login` for `/admin` | `src/lib/auth/route-guard.ts` |
-| Navbar Admin link | `src/app/(app)/layout.tsx` → `src/components/AppShell/AppShell.tsx` |
+| Admin link (account menu + mobile drawer) | `src/app/(app)/layout.tsx` → `src/components/AppShell/AccountMenu.tsx`, `src/components/AppShell/NavDrawer.tsx` |
 | `/admin/**` gate | `src/app/(app)/admin/layout.tsx` |
 | Presigned PUT + object HEAD | `src/lib/storage/sign.ts` (`signUploadUrl`, `headObject`) |
 | Client-safe payload/result types | `src/lib/admin/types.ts` |

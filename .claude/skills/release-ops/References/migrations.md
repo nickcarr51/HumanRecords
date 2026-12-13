@@ -2,9 +2,10 @@
 
 ## Add-only, enforced
 
-Migrations are forward-only. Never edit, rename, or delete one that is committed; add a new one
-(`yarn supabase migration new <name>`). CI's `migrations` job fails any modified/renamed/deleted
-file (a git rename counts as delete + add) and any new file whose timestamp is not newer than the
+Migrations are forward-only. Never edit, rename, or delete one that already exists on the base
+branch; changes go in a new file (`yarn supabase migration new <name>`), and drops follow
+expand/contract (below). CI's `migrations` job (`scripts/check-migrations.mts`, diffing against
+`origin/<base>`) fails any modified/renamed/deleted base-branch file (a git rename counts as delete + add) and any new file whose timestamp is not newer than the
 base branch's newest. Apply locally with `yarn supabase migration up`. Never use `--include-seed`
 against a hosted DB; seed is local-only.
 
@@ -12,7 +13,8 @@ against a hosted DB; seed is local-only.
 
 Migrations apply seconds before the new code deploys (and a rollback leaves the DB ahead of the
 code), so every migration must keep the **currently deployed code** working. Additive changes
-(new nullable column, new table, new function) are always safe. Anything that removes or
+(new nullable column, new table, a new trigger or RLS helper function) are always safe; new SQL
+functions are limited to those two kinds ([[db-access]] `References/data-access-rule.md`). Anything that removes or
 tightens takes two releases.
 
 Worked example: rename `tracks.title` to `tracks.name`.
