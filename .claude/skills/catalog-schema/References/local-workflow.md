@@ -56,10 +56,11 @@ bucket: put the seed MP3s in gitignored `supabase/seed-media/` and run `yarn r2:
 ## Adding a migration
 
 1. `yarn supabase migration new <snake_name>` → `supabase/migrations/<timestamp>_<name>.sql`.
-2. Write SQL. Migrations are forward-only; never edit one that's been pushed to a hosted
-   project — add a new one. Comment the *why* at the top (house style).
-3. `yarn supabase migration up` locally (keeps data). Use `db reset` only if you edited an
-   already-applied migration — it wipes local data; say so first (see CLAUDE.md "Database safety").
+2. Write SQL. Migrations are add-only: never edit, rename or delete one that already exists on
+   the base branch (CI's `migrations` job fails it) — add a new one; drops follow expand/contract
+   ([[release-ops]] `References/migrations.md`). Comment the *why* at the top (house style).
+3. `yarn supabase migration up` locally (keeps data). Use `db reset` only if you edited a
+   migration that is new on your branch and already applied locally — it wipes local data; say so first (see CLAUDE.md "Database safety").
    Adding a required column to a populated table? Follow the backfill dance: add nullable →
    `update` → `set not null` (`position` in `20260929120000`, `catalog_number` in `20261011170000`,
    which then adds `generated always as identity` + `setval` so new rows continue the sequence).
@@ -138,7 +139,9 @@ run the migration there yet; wait for the deploy, don't push by hand.
   `afterEach`. `cleanup` deletes by tag (tracks/albums cascade to releases and link rows) and removes
   the test users — it never bulk-deletes, so other tests' and the seed's rows survive. Deleting fixture
   rows consumes `catalog_number`s; that is fine and expected (never reused). Used by
-  `{archive-release,archive-track,add-track-replace-audio,update-release,catalog-numbers}.data.test.ts`.
+  `src/lib/supabase/{add-track-replace-audio,update-release,catalog-numbers,track-one-place}.data.test.ts`,
+  `src/lib/admin/releases.data.test.ts` and
+  `src/lib/services/{releases,releases-publish}.parity.data.test.ts`.
 - Vitest loads `.env*` via `loadEnv` in `vitest.config.mts`, so `.env.local` keys apply.
 
 ```bash

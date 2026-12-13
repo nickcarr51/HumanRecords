@@ -1,3 +1,5 @@
+> **Status note:** historical record. Superseded by the releases model (`.claude/skills/admin-upload/References/releases-model.md`).
+
 # Listener Timeline + Persistent Player Design
 
 **Date:** 2026-09-28

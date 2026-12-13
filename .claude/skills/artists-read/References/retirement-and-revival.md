@@ -27,7 +27,9 @@ describe what those reads must return, whichever way they are built.
 
 1. Remove the `/artists` rule from `authRedirectPath` and update `route-guard.test.ts` (keep
    `/artists` in `PROTECTED_PREFIXES`).
-2. Add an Artists `NavLink` in `src/components/AppShell/AppShell.tsx` (and an `AppShell` test).
+2. Add an Artists link to the nav in both places: the desktop nav (`NavLinks` in
+   `src/components/AppShell/AppShell.tsx`, or the `AccountMenu` panel) and the mobile drawer
+   (`src/components/AppShell/NavDrawer.tsx`), with `AppShell` tests for each.
 3. Sign media keys: `photoUrl` (and `trackArtUrl`) are R2 keys. Resolve them server-side with
    `signImageUrl` from `src/lib/storage/sign.ts` in the page (or in a server-only wrapper),
    never in `ArtistCard` ([[media-storage]]).

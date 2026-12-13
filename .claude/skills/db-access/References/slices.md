@@ -3,11 +3,9 @@
 How the app moved off SQL functions, slice by slice. The rule that drove it is now the permanent
 rule for all code: [data-access-rule.md](data-access-rule.md).
 
-Design and history: `docs/superpowers/specs/2026-10-23-drizzle-services-slice1-design.md`,
-`docs/superpowers/specs/2026-10-28-drizzle-slice2-design.md`,
-`docs/superpowers/specs/2026-11-15-drizzle-slice3-design.md`,
-`docs/superpowers/specs/2026-11-19-drizzle-slice4-design.md` and the plans next to them
-(gitignored, local).
+Design history for each slice lives in the owner's local archive
+(`~/HumanRecords-archive/docs/superpowers/specs/`) and is not needed to work on the code; this
+skill is the current source.
 
 ## Slice map (owner-decided; 2026-11-15 the last three slices became two)
 
