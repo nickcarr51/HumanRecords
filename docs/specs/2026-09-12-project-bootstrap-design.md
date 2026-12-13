@@ -1,3 +1,5 @@
+> **Status note:** historical record. Its palette and visual direction are superseded; the current visual design is the `component-library` skill (`.claude/skills/component-library/`).
+
 # Human Services — Project Bootstrap Design
 
 **Date:** 2026-09-12
@@ -26,7 +28,7 @@ Infrastructure already in place before this spec:
 | Node version | 22 (LTS), pinned via `.nvmrc` and `package.json` engines |
 | Hosting | Vercel (already linked). `main` → Production, `develop` → Preview/staging. Feature branches get Vercel's automatic ephemeral previews |
 | Agent norms file | `CLAUDE.md` at repo root |
-| Docs | `docs/superpowers/specs/` — this spec is committed as a historical record; `docs/` is gitignored going forward for day-to-day working docs |
+| Docs | `docs/specs/` (moved from `docs/superpowers/specs/`) — this spec is committed as a historical record; `docs/` is gitignored going forward for day-to-day working docs |
 | Project skills | `.claude/skills/`, created empty with a placeholder README |
 
 ## Architecture

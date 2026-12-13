@@ -47,8 +47,9 @@ yet. This is noted here so future work doesn't contradict it.
   rulesets, no Copilot coding agent). The owner's only Copilot license is an employer seat; the
   auto-review ruleset was deleted 2026-10-11. Code review here is done by Claude agents.
 - Deploys happen only through `.github/workflows/deploy.yml` on push to `develop`/`main`.
-- Migrations are add-only and must keep the currently deployed code working
-  (expand/contract); see the `release-ops` skill.
+- Migrations are add-only: never edit, rename or delete a migration that already exists on
+  the base branch (CI's `migrations` job enforces it); changes go in new files, and drops
+  follow expand/contract so the currently deployed code keeps working. See the `release-ops` skill.
 
 ## Database safety
 
@@ -66,13 +67,15 @@ yet. This is noted here so future work doesn't contradict it.
 - **`DATABASE_URL` in `.env.local` must be the local stack**
   (`postgresql://postgres:postgres@127.0.0.1:54322/postgres`): the app and the data tests
   connect straight to it, and the hook can't see inside that file. After a migration, also
-  run `yarn db:pull` (local only) to refresh `src/lib/db/generated/schema.ts`.
+  run `yarn db:pull` (local only) to refresh `src/lib/db/generated/schema.ts` and
+  `yarn -s supabase gen types typescript --local > src/lib/supabase/database.types.ts`
+  (CI's `types` job diffs both).
 - **Hosted migrations run only via GitHub Actions (`deploy.yml`)**, never from a
   laptop. Never `--include-seed` against a hosted database; seed is local-only.
 - **Local:** apply new migrations with `yarn supabase migration up` — it runs
   only pending migrations and keeps data. `yarn supabase db reset` (wipes and
-  re-seeds) is allowed when truly needed (e.g. an applied migration was
-  edited), but say so before running it; data tests never need it.
+  re-seeds) is allowed when truly needed (e.g. you edited a migration that is
+  new on your branch and already applied locally), but say so before running it; data tests never need it.
   Optional backup first: `yarn supabase db dump --local --data-only -f backup.sql`
   (`backup*.sql` is gitignored).
 
@@ -80,7 +83,7 @@ yet. This is noted here so future work doesn't contradict it.
 
 `docs/` is gitignored — it's for local working notes/specs/plans, not
 checked in, with the exception of specs explicitly committed as a
-historical record (e.g. the original project bootstrap spec).
+historical record under `docs/specs/` (e.g. the original project bootstrap spec).
 
 ## Project skills
 
@@ -102,5 +105,6 @@ Audio ambient layer and the conventions every new effect must follow.
 ## Out of scope so far
 
 Dashboard UI is out of scope so far (the auth/invite flow now exists; see the `auth` and
-`invites` skills). See `docs/superpowers/specs/2026-09-12-project-bootstrap-design.md` for the
-full bootstrap design rationale.
+`invites` skills). See `docs/specs/2026-09-12-project-bootstrap-design.md` for the
+original bootstrap rationale; its palette/visual direction is superseded — the current visual
+design is the `component-library` skill.

@@ -61,7 +61,7 @@ are normal React props. Everything reads the current mode's theme; where a compo
 
 | Component | Notes |
 |---|---|
-| `Nav`, `NavBrand`, `NavLinks` | Top bar pieces; `bg` fill, `border` bottom rule; stack vertically at ≤`sm`. `AppShell` uses `Nav` + `NavLinks` with its own brand link (display-font "Human Services" + mono "by Human Records"), the **day/night toggle** (`PlayButton` with a `SweepIcon` sun/moon, `aria-pressed`, `useThemeMode().toggle`), the Admin link and Sign out (both `textSweepStyles`). |
+| `Nav`, `NavBrand`, `NavLinks` | Top bar pieces; `bg` fill, `border` bottom rule; stack vertically at ≤`sm`. `AppShell` uses `Nav` + `NavLinks` with its own brand link (display-font "Human Services" + mono "by Human Records"), the **day/night toggle** (`PlayButton` with a `SweepIcon` sun/moon, `aria-pressed`, `useThemeMode().toggle`), and the account controls: on desktop `AccountMenu` (panel with email, Admin for label members, Sign out), at ≤`sm` a hamburger opening `NavDrawer` with the same items (all `textSweepStyles`; `src/components/AppShell/{AccountMenu,NavDrawer}.tsx`). |
 | `Footer` | Mono uppercase footer (not currently mounted in the app). |
 
 ## Catalog stamps (`src/components/CatalogId/`, not barrel-exported)

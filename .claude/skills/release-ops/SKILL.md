@@ -13,7 +13,7 @@ How code, database migrations, and media move through three isolated environment
 **GitHub Actions is the only path to hosted databases. Prod waits for an Approve click.
 Vercel deploys only after the migrations succeed.** Merging to `develop` or `main` triggers
 `deploy.yml`: dry-run plan, (prod only) backup, then migrate and call the Vercel deploy hook.
-Vercel git auto-deploy is disabled for those two branches (`vercel.json`), so a failed
+Vercel git auto-deploy is disabled for every branch (`vercel.json`: `git.deploymentEnabled: false`), so a failed
 migration means no new code goes live. Claude never pushes migrations from a laptop and never
 touches hosted data without explicit permission in the moment (guard hook enforces a prompt).
 
@@ -32,7 +32,7 @@ the status table in `infra/r2/README.md` (see [pipeline.md](References/pipeline.
 | Daily pings of both Supabase projects, both `/login` pages and both `/api/health/db` (the app's own database connection, [[db-access]]) | `.github/workflows/health.yml` |
 | Weekly restore of the newest backup | `.github/workflows/restore-drill.yml` |
 | Security-only dependency PRs | `.github/dependabot.yml` |
-| Disable Vercel auto-deploy for `main`/`develop` | `vercel.json` |
+| Disable Vercel git auto-deploy for every branch | `vercel.json` |
 | Migration rules check (edit/rename/delete/backdated, `--include-seed`) | `scripts/check-migrations.mts`, `scripts/lib/*` |
 | Newest-backup picker; drill assertions | `scripts/latest-backup.mts`, `scripts/restore-check.mts` |
 | Seed the local R2 bucket | `yarn r2:seed-local` → `scripts/r2-seed-local.mts` |
@@ -40,7 +40,7 @@ the status table in `infra/r2/README.md` (see [pipeline.md](References/pipeline.
 | Hosted-data guard hook (Supabase/R2/prod names, plus `drizzle-kit push\|migrate\|drop\|up`, `drizzle-kit` with a hosted host, and any command with a hosted database URL) | `.claude/hooks/guard-db.sh` (wired in `.claude/settings.json`) |
 | Seed split | `supabase/seed.sql`, gitignored `supabase/seed.local.sql` ([[catalog-schema]]) |
 | R2 CORS per bucket (`GET`/`HEAD`/`PUT`, applied to all three buckets 2026-10-11) | `infra/r2/cors.{local,dev,prod}.json`, status table in `infra/r2/README.md` |
-| Sentry (errors only) | `instrumentation-client.ts`, `src/instrumentation.ts`, `sentry.{server,edge}.config.ts`, `src/lib/observability/errors-only-integrations.ts`, `withSentryConfig` in `next.config.ts` |
+| Sentry (errors only) | `src/instrumentation-client.ts`, `src/instrumentation.ts`, `sentry.{server,edge}.config.ts`, `src/lib/observability/errors-only-integrations.ts`, `withSentryConfig` in `next.config.ts` |
 | Typecheck | `yarn typecheck` (CI runs it) |
 | Secrets: DB URLs + Vercel hooks | GitHub environment secrets (`develop`, `production-release`; prod DB URL also in `production-preflight`) |
 | Secrets: backup R2 token | GitHub secrets (`BACKUP_R2_*`), never on a laptop |

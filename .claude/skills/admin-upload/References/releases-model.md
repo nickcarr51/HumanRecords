@@ -60,8 +60,9 @@ tests, future scripts) without a `releases` row does not appear on `/feed`.
 
 ## `publishRelease(viewer, release: ReleasePayload)` → release id (`src/lib/services/releases.ts`)
 
-Slice 4 replaced the SQL function `publish_release(payload jsonb)` (`…120100_publish_release.sql`,
-unused by the app until the final cleanup drops it) with this Drizzle service: for every payload
+Slice 4 replaced the SQL function `publish_release(payload jsonb)` (`…120100_publish_release.sql`;
+still in the DB, unused by the app since slice 4; the final-cleanup branch will drop it, with
+`update_release`, `add_album_track`, `resolve_artist_refs` and their tests) with this Drizzle service: for every payload
 the upload form can send, the same checks, the same messages and the same rows, and catalog numbers
 come out the same. The database work is batched (below), so when one request breaks two rules at
 once the one reported can differ from the SQL function's; nothing is saved either way. Titles and
